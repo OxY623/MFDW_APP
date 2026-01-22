@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>
+      {% block title %}
+        Untitled Document
+      {% endblock %}
+    </title>
+    <link href="{% static 'main.css' %}" rel="stylesheet" type="text/css" />
+    <style>
+      :root {
+        --main-bg-color: #0189ea;
+        --main-text-color: #fe9b01;
+        --accent-color: #eb3d00;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrapper">
+      <header id="header">
+        <div id="logo">
+          {% comment %} <div class="logo"></div> {% endcomment %}
+          <img src="{% static './images/logo.png' %}" alt="" />
+        </div>
+        <div id="topbanner">
+          {% comment %} <div class="top-banner"></div> {% endcomment %}
+          <img src="{% static './images/top-banner.png' %}" width="800" height="200" alt="" />
+        </div>
+      </header>
+      <aside id="leftsidebar">
+        <nav id="nav">
+          <ul>
+            {% block sidenav %}
+            <li>
+              <a href="{}">Menu 1</a>
+            </li>
+            <li>
+              <a href="#">Menu 2</a>
+            </li>
+            <li>
+              <a href="#">Menu 3</a>
+            </li>
+              {% endblock sidenav %}
+            <li>
+              <a href="/contact">Contact us</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <section id="main">
+        {% block content %}
+          <h1>Welcome</h1>
+          <p>This is the site template</p>
+        {% endblock %}
+      </section>
+      <footer id="footer">
+        <p>
+          Copyright &copy; <span id="year">2026</span>. All rights reserved. Frontender 89
+        </p>
+      </footer>
+      <script>
+        let year = new Date().getFullYear()
+        document.getElementById('year').innerText = year
+      </script>
+    </div>
+  </body>
+</html>

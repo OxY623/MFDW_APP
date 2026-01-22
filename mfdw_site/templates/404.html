@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Page Not found
+{% endblock %}
+
+{% block sidenav %}
+  <li>
+    <a href="/" style="{% if cur_permalink == page.permalink %}color: orange; font-weight: bold; text-decoration: underline;{% endif %}">Home</a>
+  </li>
+{% endblock %}
+
+{% block content %}
+  {% autoescape off %}
+    <h1>AW Crap!</h1>
+    <p>Not sure where you were going there mate, want to try again?</p>
+    <p>Thanks.</p>
+  {% endautoescape %}
+  {% comment %} <p>Page last updated: {{ last_updated|date:' d M Y, H:i:s' }}</p> {% endcomment %}
+  {% comment %} <h1>Welcome!</h1>
+  <p>This is page template</p> {% endcomment %}
+{% endblock %}

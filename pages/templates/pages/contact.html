@@ -1,0 +1,23 @@
+{% extends 'pages/page.html' %}
+
+{% block title %}
+  Contact Us
+{% endblock %}
+
+
+{% block content %}
+  <h1>Contact Us</h1>
+  {% if submitted %}
+    <p class="success">Your message was submitted successfully. Thank you</p>
+  {% else %}
+   <form action='' method='post' novalidate>
+      <div id="form">
+        {{ form }}
+        <div>
+           <input type="submit" value="Submit" />
+        </div>
+      </div>
+      {% csrf_token %} 
+   </form>
+  {% endif %}
+{% endblock %}
